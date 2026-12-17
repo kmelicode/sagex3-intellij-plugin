@@ -1,0 +1,40 @@
+<idea-plugin>
+    <id>com.kmelicode.fourgl</id>
+    <name>4GL Syntax Highlighter</name>
+    <vendor>kmelicode</vendor>
+    <description><![CDATA[
+        Syntax highlighting for 4GL source files (.src).
+    ]]></description>
+    <idea-version since-build="243" />
+    <depends>com.intellij.modules.platform</depends>
+
+
+    <extensions defaultExtensionNs="com.intellij">
+        <lang.parserDefinition language="4GL" implementationClass="com.kmelicode.fourgl.language.Sage4GLParserDefinition" />
+        <typedHandler implementation="com.kmelicode.fourgl.editor.Sage4GLTypedHandler" />
+        <enterHandlerDelegate implementation="com.kmelicode.fourgl.editor.Sage4GLBlockCompletionHandler" />
+        <lang.commenter language="4GL" implementationClass="com.kmelicode.fourgl.editor.Sage4GLCommenter" />
+        <lang.braceMatcher language="4GL" implementationClass="com.kmelicode.fourgl.editor.Sage4GLPairedBraceMatcher" />
+        <lang.ast.factory language="4GL" implementationClass="com.kmelicode.fourgl.reference.Sage4GLAstFactory" />
+        <lang.foldingBuilder language="4GL" implementationClass="com.kmelicode.fourgl.editor.Sage4GLFoldingBuilder" />
+        <lang.formatter language="4GL" implementationClass="com.kmelicode.fourgl.formatting.Sage4GLFormattingModelBuilder" />
+        <lang.documentationProvider language="4GL"
+            implementationClass="com.kmelicode.fourgl.documentation.Sage4GLDocumentationProvider" />
+        <lang.syntaxHighlighterFactory language="4GL"
+            implementationClass="com.kmelicode.fourgl.editor.Sage4GLSyntaxHighlighterFactory" />
+        <fileType name="4GL" language="4GL" implementationClass="com.kmelicode.fourgl.language.Sage4GLFileType"
+            fieldName="INSTANCE" extensions="src" />
+        <colorSettingsPage implementation="com.kmelicode.fourgl.editor.Sage4GLColorSettingsPage" />
+        <spellchecker.support language="4GL"
+            implementationClass="com.kmelicode.fourgl.editor.Sage4GLSpellcheckingStrategy" />
+    </extensions>
+
+    <actions>
+        <action id="com.kmelicode.fourgl.reformat"
+                class="com.kmelicode.fourgl.formatting.Sage4GLReformatAction"
+                text="Reformat 4GL File"
+                description="Reindent the current Sage X3 4GL file">
+            <add-to-group group-id="CodeMenu" anchor="last" />
+        </action>
+    </actions>
+</idea-plugin>
